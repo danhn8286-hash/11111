@@ -1,0 +1,206 @@
+<main class="relative min-h-screen bg-slate-100 dark:bg-gray-900 font-sans text-gray-800 dark:text-gray-200 p-4 sm:p-6 lg:p-8">
+  <header class="absolute top-0 left-0 right-0 z-10 p-4 sm:p-6 lg:p-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-2 group">
+        <svg class="w-8 h-8 text-indigo-500 group-hover:text-indigo-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a.75.75 0 011.06 0l8.955 8.955M3 10.5v9.75a1.5 1.5 0 001.5 1.5h15a1.5 1.5 0 001.5-1.5V10.5M9 21V15a1.5 1.5 0 011.5-1.5h3a1.5 1.5 0 011.5 1.5v6" />
+        </svg>
+        <span class="font-bold text-xl text-gray-700 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors hidden sm:block">
+          AI Decorator
+        </span>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="flex items-center space-x-2 bg-white dark:bg-gray-800 p-1 rounded-full shadow-md">
+        <button (click)="showHome()" 
+                class="px-4 py-2 text-sm font-semibold rounded-full transition-colors"
+                [class]="view() === 'home' ? 'bg-indigo-500 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
+          Trang chủ
+        </button>
+        <button (click)="showCreator()" 
+                class="px-4 py-2 text-sm font-semibold rounded-full transition-colors"
+                [class]="view() === 'creator' ? 'bg-indigo-500 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
+          Tạo mới
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto pt-24">
+    @if (view() === 'creator') {
+      <!-- Creator View -->
+      <header class="text-center mb-10">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+          <span class="bg-gradient-to-r from-purple-500 to-indigo-600 bg-clip-text text-transparent">AI Room Decorator</span>
+        </h1>
+        <p class="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          Tải lên ảnh căn phòng của bạn, mô tả phong cách bạn yêu thích và để AI biến hóa không gian sống của bạn.
+        </p>
+      </header>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Input Column -->
+        <div class="lg:col-span-5 flex flex-col space-y-6">
+          <!-- Step 1: Upload Image -->
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+            <h2 class="text-xl font-bold mb-4 flex items-center">
+              <span class="bg-indigo-500 text-white rounded-full h-8 w-8 text-sm font-bold flex items-center justify-center mr-3">1</span>
+              Tải ảnh lên
+            </h2>
+            <label for="file-upload" class="relative cursor-pointer group">
+              <div class="w-full h-48 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg flex flex-col items-center justify-center text-gray-500 dark:text-gray-400 group-hover:border-indigo-500 group-hover:text-indigo-500 transition-colors">
+                @if (originalImage()) {
+                  <img [src]="originalImageUrl" alt="Your Room" class="w-full h-full object-cover rounded-lg">
+                } @else {
+                  <svg class="w-12 h-12 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                  </svg>
+                  <p>Nhấp hoặc kéo thả ảnh</p>
+                  <p class="text-xs">PNG, JPG</p>
+                }
+              </div>
+              <input id="file-upload" type="file" class="sr-only" (change)="onFileSelected($event)" accept="image/png, image/jpeg">
+            </label>
+          </div>
+
+          <!-- Step 2: Describe Style -->
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+            <h2 class="text-xl font-bold mb-4 flex items-center">
+              <span class="bg-indigo-500 text-white rounded-full h-8 w-8 text-sm font-bold flex items-center justify-center mr-3">2</span>
+              Mô tả phong cách & Đồ vật
+            </h2>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+              Hoặc chọn một phong cách có sẵn:
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+              @for (style of styleExamples(); track style.name) {
+                <button 
+                  (click)="selectStyle(style)"
+                  class="relative aspect-square rounded-lg overflow-hidden group focus:outline-none focus:ring-4 focus:ring-indigo-400 transition-all duration-200"
+                  [class.ring-4]="selectedStyleName() === style.name"
+                  [class.ring-indigo-500]="selectedStyleName() === style.name"
+                  [class.opacity-60]="selectedStyleName() && selectedStyleName() !== style.name"
+                  [class.hover:opacity-100]="selectedStyleName() && selectedStyleName() !== style.name">
+                  <img [src]="style.imageUrl" [alt]="style.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                  <span class="absolute bottom-2 left-2 text-white font-bold text-sm">{{ style.name }}</span>
+                </button>
+              }
+            </div>
+            <textarea 
+              rows="4" 
+              class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              placeholder="Ví dụ: Tối giản với gỗ sáng màu và cây xanh..."
+              [value]="stylePrompt()"
+              (input)="updateStylePrompt($event)">
+            </textarea>
+            
+            <h3 class="text-md font-semibold mt-4 mb-2 text-gray-800 dark:text-gray-200">
+              Thêm đồ vật (tùy chọn)
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              @for(item of availableItems(); track item.id) {
+                <button 
+                  (click)="toggleItem(item.id)"
+                  class="px-3 py-1.5 text-sm font-medium rounded-full transition-colors duration-200"
+                  [class]="isSelected(item.id) ? 'bg-indigo-600 text-white shadow' : 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'">
+                  {{ item.name }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Step 3: Generate -->
+          <button 
+            (click)="generateDecor()" 
+            [disabled]="!isFormValid() || isLoading()"
+            class="w-full py-4 px-6 text-lg font-bold text-white bg-indigo-600 rounded-lg shadow-md hover:bg-indigo-700 disabled:bg-gray-400 disabled:dark:bg-gray-600 disabled:cursor-not-allowed transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-indigo-300 flex items-center justify-center">
+              @if (isLoading()) {
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Đang xử lý...</span>
+              } @else {
+                <span>Tạo thiết kế mới</span>
+              }
+          </button>
+        </div>
+
+        <!-- Output Column -->
+        <div class="lg:col-span-7">
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg h-full min-h-[40rem] flex flex-col items-center justify-center">
+            @if (isLoading()) {
+              <div class="flex flex-col items-center justify-center text-center">
+                <div class="w-16 h-16 border-4 border-dashed rounded-full animate-spin border-indigo-500"></div>
+                <p class="mt-4 text-lg font-semibold">{{ processStep() }}</p>
+                <p class="text-gray-500 dark:text-gray-400">Vui lòng chờ trong giây lát...</p>
+              </div>
+            } @else if (error()) {
+              <div class="w-full bg-red-100 dark:bg-red-900 border-l-4 border-red-500 text-red-700 dark:text-red-200 p-4 rounded-r-lg" role="alert">
+                <p class="font-bold">Đã xảy ra lỗi</p>
+                <p>{{ error() }}</p>
+              </div>
+            } @else if (generatedImage()) {
+              <div class="w-full">
+                <h2 class="text-2xl font-bold mb-4 text-center">Kết quả thiết kế</h2>
+                <div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden shadow-2xl">
+                   <img [src]="generatedImageUrl" alt="Decorated Room" class="w-full h-full object-cover">
+                   <div class="absolute top-2 left-2 bg-black bg-opacity-50 text-white text-sm font-bold px-3 py-1 rounded-full">SAU KHI THIẾT KẾ</div>
+                </div>
+              </div>
+            } @else {
+              <div class="text-center text-gray-500 dark:text-gray-400">
+                <svg class="w-24 h-24 mx-auto mb-4 opacity-50" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+                <h3 class="text-xl font-semibold mb-2">Thiết kế của bạn sẽ xuất hiện ở đây</h3>
+                <p>Hoàn thành các bước bên trái để bắt đầu.</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    } @else {
+      <!-- Home / Gallery View -->
+      <header class="text-center mb-10">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-800 dark:text-gray-200">
+          Thiết kế của tôi
+        </h1>
+        <p class="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          Xem lại tất cả các ý tưởng trang trí phòng bạn đã tạo.
+        </p>
+      </header>
+
+      @if (designHistory().length === 0) {
+        <div class="text-center py-20 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg">
+          <svg class="w-24 h-24 mx-auto mb-4 text-gray-400 dark:text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 7.5l.415-.207a.75.75 0 011.085.67V10.5m0 0h6m-6 0a.75.75 0 00.75.75h4.5a.75.75 0 00.75-.75m-6 0v1.5a.75.75 0 00.75.75h4.5a.75.75 0 00.75-.75V10.5m-6 4.5v-1.5m0 0h6m-6 0a.75.75 0 01.75-.75h4.5a.75.75 0 01.75.75m-6 0v-1.5m0 0a.75.75 0 00-.75.75v4.5c0 .414.336.75.75.75h10.5a.75.75 0 00.75-.75v-4.5a.75.75 0 00-.75-.75h-4.5m-6 0a.75.75 0 01.75-.75h4.5a.75.75 0 01.75.75m0 0v-1.5" />
+          </svg>
+          <h3 class="text-2xl font-semibold mb-2 text-gray-800 dark:text-gray-200">Bạn chưa có thiết kế nào</h3>
+          <p class="mb-6 text-gray-600 dark:text-gray-400">Bắt đầu tạo thiết kế đầu tiên của bạn ngay bây giờ!</p>
+          <button (click)="showCreator()" class="py-3 px-6 text-lg font-bold text-white bg-indigo-600 rounded-lg shadow-md hover:bg-indigo-700 transition-all duration-300">
+            Bắt đầu thiết kế
+          </button>
+        </div>
+      } @else {
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+          @for (design of designHistory(); track $index) {
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col">
+                  <h3 class="font-bold mb-2 text-center text-gray-700 dark:text-gray-300">Trước</h3>
+                  <img [src]="'data:' + design.originalMimeType + ';base64,' + design.original" alt="Original room" class="rounded-lg object-cover aspect-[4/3] w-full h-full">
+                </div>
+                <div class="flex flex-col">
+                  <h3 class="font-bold mb-2 text-center text-gray-700 dark:text-gray-300">Sau</h3>
+                  <img [src]="'data:image/jpeg;base64,' + design.generated" alt="Generated room decor" class="rounded-lg object-cover aspect-[4/3] w-full h-full">
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</main>
